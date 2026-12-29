@@ -1,42 +1,19 @@
-# Ancient Roman Temporal Clock — computational and historical model
+# Reading the Ancient Roman Temporal Clock
 
-| Field | Value |
-| --- | --- |
-| Stable provider ID | `roman-temporal` |
-| Resource kind | `clock` |
-| Canonical compiled name | `Ancient Roman Temporal Clock.so` |
-| Intended installation | `/System/Resources/Clocks/Ancient Roman Temporal Clock.so` |
+Daylight uses Hour I through XII, starting at computed sunrise. Night uses Watch I through IV, starting at sunset. The optional fine display gives completed twelfths (unciae) of the current daylight hour, not modern minutes or seconds. Night watches have no fractional display.
 
-## Maintained model
+For an illustrative 15-hour day, each temporal hour is 75 ordinary minutes. 37.5 minutes into the first hour is Hour I, VI twelfths. The nine-hour night divides into four watches of 135 minutes each.
 
-Twelve unequal daylight temporal hours and night watches between computed solar crossings.
+## Calculation
 
-## Historical scope / fidelity limitation
+Compute apparent solar phase and dawn/dusk from compact solar geometry using a 0.833-degree horizon correction. Select the day or wrapped night span, scale position into twelve or four parts and floor the period index. Fine daylight mode floors the fractional position times twelve, omitting a zero fraction. Labels are localised. Scheduling searches for the next visible change.
 
-**Implemented interpretation:** Roman temporal hours.
+## Limits
 
-**Fidelity boundary:** Solar reconstruction, not independent surviving historical observations.
+Requires valid latitude and longitude. If no solar crossing exists, display N/A rather than inventing a seasonal hour. The model is approximate, not a reconstruction of every historical Roman locality or observed water clock. The solar model assumes an idealised sea-level horizon and standard depression. Local terrain and weather are not modelled.
 
-This is an account of the implemented model, not a claim that a particular mathematical projection was observed or officially used in every historical period. Where the source model uses approximations, retrospective continuation or external ICU/CLDR authorities, that distinction must remain explicit.
+## Background
 
-## Observable behaviour
+Roman daylight horae were seasonal. The selected night convention uses four vigiliae. Other Roman historical contexts used different divisions, which are not all represented by this model.
 
-The clock owns both its notation and next-visible-tick scheduling. Its output needs valid geographic coordinates; missing/invalid coordinates are unavailable, not an implicit Greenwich location. Undefined solar crossings at extreme latitudes must be reported as unavailable rather than invented.
-
-## Unsupported inputs and reproducibility
-
-Missing providers are unavailable; consumers must not substitute a different provider with a similar name. Malformed or out-of-range inputs must return an explicit failure without modifying outputs. Module metadata must convey its true ID and kind, independent of filename ordering.
-
-## Provenance
-
-The model and boundary above are documented from the current resource build map, Calendar model matrix and Common historical-fidelity audit. Independent qualification and unresolved limitations are now recorded in [the forensic audit](FORENSIC-AUDIT.md).
-
-- [Libraries/Common temporal sources](https://github.com/Infiltrator-Projects/Libraries/tree/main/resources/temporal)
-- [Current canonical build catalogue](https://github.com/Infiltrator-Projects/Libraries/blob/main/resources/temporal/Makefile)
-- [Calendar chronology and clock models](https://github.com/Infiltrator-Projects/Calendar/blob/main/docs/MODELS.md)
-- [Historical fidelity audit](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_HISTORICAL_FIDELITY.md)
-- [Temporal discovery and executable provider ABI](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_PROVIDERS.md)
-
-## Source provenance
-
-The original Common 1.19.78 extraction is historical evidence. Current builds use the authoritative pinned Common submodule. See [source record](../SOURCE.md) and [recorded results](../VALIDATION-RESULTS.json). The operational model, worked examples and limitations are maintained in [GUIDE.json](GUIDE.json).
+The model is implemented in [clock.hpp](../src/clock.hpp) and checked separately in [reference.hpp](../tests/reference.hpp).
