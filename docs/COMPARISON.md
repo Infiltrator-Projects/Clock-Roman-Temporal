@@ -1,3 +1,5 @@
+> These timings describe a prior release. For the current workload see the [benchmark procedure](reference/REBUILD.md).
+
 # Ancient Roman Temporal Clock on Linux x86-64
 
 The released C 1.0.13 module occupied 22,664 bytes. The stripped C++20 1.0.14 portable module occupies 21,696 bytes, a reduction of 4.3%. The trained native module occupies 21,696 bytes on this host. Both builds have zero dynamic imports and zero required libraries.
