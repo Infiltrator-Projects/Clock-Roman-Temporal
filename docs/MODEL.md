@@ -1,6 +1,6 @@
 # Ancient Roman Temporal Clock · model
 
-[Complete reference](reference/README.md) · [Rebuild and test](reference/REBUILD.md) · [Coverage register](reference/COVERAGE.md)
+[Reference manual, reconstruction and verification (PDF)](GUIDE.pdf)
 
 Roman horae were seasonal divisions of daylight. The long summer day and short winter day each contained twelve. Military and literary timekeeping also used night watches, vigiliae. This model takes the four-watch convention and displays completed unciae, twelfths of the current daylight hour.
 
