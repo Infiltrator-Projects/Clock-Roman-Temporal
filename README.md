@@ -23,3 +23,7 @@ The portable resource is `build/Ancient Roman Temporal Clock.so`. Use `make deb`
 ## Model boundary
 
 Real Roman instruments required adjustment, and locality, terrain and period matter. The mathematical model assumes ideal geometry. A missing crossing reads N/A ROM. There is no fabricated watch through polar day.
+
+## Installed files
+
+The portable and native packages install `/System/Libraries/Clocks/Ancient Roman Temporal.so` and `/System/Resources/Manuals/Clocks/Ancient Roman Temporal.pdf`. The package identifier remains `clock-roman-temporal`.
